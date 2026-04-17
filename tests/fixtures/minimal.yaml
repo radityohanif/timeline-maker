@@ -1,0 +1,26 @@
+meta:
+  sheet_title: "Test timeline"
+  version: "1"
+  updated: ""
+  calendar_note: "Fixture: symbolic weeks, not ISO weeks."
+  freeze_note: "Month index 1 frozen."
+timeline:
+  start_year: 2026
+  start_month: 5
+  num_months: 3
+  weeks_per_month: 4
+  freeze_month_indices: [1]
+months:
+  - "May '26"
+  - "Jun '26"
+  - "Jul '26"
+rows:
+  - kind: phase
+    label: "Phase A"
+  - kind: task
+    label: "Task one"
+    slots:
+      - [0, 0]
+      - [0, 1]
+      - [1, 0]
+      - [2, 3]

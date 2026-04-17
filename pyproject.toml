@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timeline-maker"
+version = "0.1.0"
+description = "Interactive CLI to build Gantt-style timeline Excel workbooks and AI prompt snippets."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Timeline Maker contributors" }]
+dependencies = [
+    "openpyxl>=3.1.2",
+    "pydantic>=2.6",
+    "pyyaml>=6.0.1",
+    "rich>=13.7",
+    "typer>=0.12.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+timeline-maker = "timeline_maker.cli:app"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Typer/Click use Option() in parameter defaults by design.
+"src/timeline_maker/cli.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
